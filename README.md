@@ -92,6 +92,8 @@ For an existing checkout, follow the [development guide](DEVELOPMENT.md).
 
 ### Run the offline data pipeline
 
+The primary research dataset is the [Sparkov 2019 Q1 subset](data_engineering/README.md) with **173,330 simulated transactions** and 1,517 source-labeled fraud cases. The data guide describes how to reproduce it locally. For a smaller, download-free pipeline check, run the following commands.
+
 ```sh
 python -m data_engineering demo --output datasets/example --seed 42
 python -m unittest discover -s tests

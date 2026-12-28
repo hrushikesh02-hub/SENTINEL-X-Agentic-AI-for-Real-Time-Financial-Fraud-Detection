@@ -1,6 +1,6 @@
 # Research questions and evaluation plan
 
-**Proposed study design.** The [Phase 02 synthetic fixture](../../data_engineering/README.md) validates pipeline behavior. Its outcomes are random. No research dataset, trained model or performance measurement has been established.
+**Proposed study design.** The [Sparkov 2019 Q1 benchmark](../../data_engineering/README.md) uses simulated source outcomes with an assumed zero reporting delay. Reserve March 14–31 for the local holdout. Keep the publisher's test file untouched. The 9,000-event demo uses random outcomes for pipeline checks only. No model has been trained or evaluated.
 
 | Question | Comparison | Evidence to retain |
 | --- | --- | --- |

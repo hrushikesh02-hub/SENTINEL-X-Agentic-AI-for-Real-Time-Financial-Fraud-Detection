@@ -2,7 +2,29 @@
 
 **Phase 02.** Use synthetic or authorized pseudonymous data only. Record source permissions and retention limits before acquiring any data. Store local input and generated files under the ignored `datasets/` directory.
 
-## Run a reproducible example
+## Primary dataset · Sparkov 2019 Q1
+
+The working dataset contains **173,330 unique simulated transactions** from the [Credit Card Transactions Fraud Detection Dataset](https://www.kaggle.com/datasets/kartik2112/fraud-detection) by kartik2112, version 1. Kaggle lists the dataset as CC0. The author generated it with Brandon Harris's [Sparkov simulator](https://github.com/namebrandon/Sparkov_Data_Generation). Keep the archive and derived data locally for this research project and remove them when no longer needed.
+
+Download the version 1 ZIP into `datasets/sparkov-v1.zip`. From the project root, use a new output directory for each run.
+
+```sh
+python -m data_engineering sparkov --archive datasets/sparkov-v1.zip --output datasets/sparkov-2019q1
+```
+
+The verified archive SHA-256 is `4e32829b9ba5a6b17af707c513c15204011044df0e8971e431cedca3d8c0a8a1`. Check `source.json` for the archive, adapter and normalized file digests. The output includes `events.csv` and the same `prepared/` files as the generic workflow.
+
+All transactions from January through March 2019 in `fraudTrain.csv` are retained. No rows were duplicated, removed or rebalanced within that interval. Source labels identify 1,517 simulated fraud cases and 171,813 legitimate transactions. The local holdout is separate from the publisher's untouched `fraudTest.csv`.
+
+| Local split | Receipt dates inclusive | Records |
+| --- | --- | ---: |
+| Train | Jan 1 – Feb 23 | 91,425 |
+| Validation | Feb 24 – Mar 13 | 40,697 |
+| Test | Mar 14 – Mar 31 | 41,208 |
+
+These windows divide 90 days into 54, 18 and 18 days. The number of transactions per day varies. The adapter keeps `trans_num` and `is_fraud`, maps card and merchant references to stable aliases, converts amounts to integer cents and excludes personal fields. Device IDs are unavailable. It treats the simulation clock as UTC, amounts as USD and receipt and label availability as immediate. These are benchmark assumptions. Device and delay features are constant in this dataset. Production label delays and real-world performance cannot be inferred from it.
+
+## Smaller synthetic smoke test
 
 ```sh
 python -m data_engineering demo --output datasets/example --seed 42

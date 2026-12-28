@@ -29,6 +29,7 @@ Last updated **2026-12-28** · [Latest commit on development](https://github.com
 - Defined and tested the [CSV contract and offline pipeline](data_engineering/README.md), including normalized timestamps, duplicate handling and source references.
 - Added 13 feature columns, chronological exports, split-specific label cutoffs, quality profiles and checksums.
 - Verified all 20 tests on Python 3.10.11 and 3.14.3. Replayed the seed-42 synthetic run across both versions and checked all 9,000 unique event keys, label cutoffs and output digests.
+- Selected and prepared Sparkov 2019 Q1 as the primary research dataset. Verified 173,330 unique transactions, including 1,517 simulated fraud cases, against the source. The expanded suite passed 22 tests on each Python version.
 
 ## Current tasks
 
@@ -36,7 +37,7 @@ Phase 02 is complete. Work is paused before Phase 03.
 
 ## Pending tasks
 
-Phase 03 requires approval. Before model experiments, select an authorized research source, verify label meaning and delay, and freeze holdout boundaries. The synthetic demo cannot establish predictive performance.
+Phase 03 requires approval. Keep the Sparkov holdout fixed. Review the immediate-label assumption before experimentation. The smaller demo remains a pipeline check only.
 
 ## Known issues and open decisions
 
