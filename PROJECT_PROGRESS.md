@@ -1,6 +1,6 @@
 # Project progress
 
-**PROJECT STATUS: PHASE 02**
+**PROJECT STATUS: PHASE 03**
 
 Last updated **2026-12-28** · [Latest commit on development](https://github.com/hrushikesh02-hub/SENTINEL-X-Agentic-AI-for-Real-Time-Financial-Fraud-Detection/commits/development/) · Local check `git log -1 --oneline`
 
@@ -8,7 +8,7 @@ Last updated **2026-12-28** · [Latest commit on development](https://github.com
 | --- | --- | --- |
 | 01 | Project Foundation | Completed |
 | 02 | Data Engineering | Completed |
-| 03 | ML Intelligence | Pending |
+| 03 | ML Intelligence | In Progress |
 | 04 | Explainable AI | Pending |
 | 05 | Graph Intelligence | Pending |
 | 06 | GraphRAG | Pending |
@@ -33,11 +33,11 @@ Last updated **2026-12-28** · [Latest commit on development](https://github.com
 
 ## Current tasks
 
-Phase 02 is complete. Work is paused before Phase 03.
+Phase 02 is approved. Phase 03 covers offline supervised and anomaly experiments on Sparkov Q1.
 
 ## Pending tasks
 
-Phase 03 requires approval. Keep the Sparkov holdout fixed. Review the immediate-label assumption before experimentation. The smaller demo remains a pipeline check only.
+Keep the March 14–31 holdout separate from model selection. Phase 04 and later work remain pending.
 
 ## Known issues and open decisions
 
