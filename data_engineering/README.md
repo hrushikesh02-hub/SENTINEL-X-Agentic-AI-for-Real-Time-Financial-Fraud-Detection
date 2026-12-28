@@ -2,6 +2,23 @@
 
 **Phase 02.** Use synthetic or authorized pseudonymous data only. Record source permissions and retention limits before acquiring any data. Store local input and generated files under the ignored `datasets/` directory.
 
+## Prepare a source snapshot
+
+From the repository root, use Python 3.10+ with the standard library. Review the source, document the label definition and confirm use and deletion requirements before ingesting an external snapshot. Replace the example identifiers with references to those records. The CLI records these identifiers without checking an external permissions registry or enforcing deletion.
+
+```sh
+python -m data_engineering prepare --input datasets/raw/events.csv --output datasets/prepared/run-001 --source-id example-v1 --permission-ref approval-001 --retention-ref policy-001 --validation-start 2026-01-15T00:00:00Z --test-start 2026-01-22T00:00:00Z --as-of 2026-02-01T00:00:00Z
+```
+
+Choose a fresh run directory, and select cutoffs that give each split at least one receipt. The command exits with an error on invalid data or an existing destination. This is an in-memory batch reader. Allow space for the input bytes, normalized records and sorted history. Run a single writer per destination. Use a separate run for each new source snapshot or cutoff change.
+
+### Output and verification
+
+- Each of `train`, `validation` and `test` has a `*_features.csv` and `*_labels.csv`. Join on both `tenant_id` and `event_id`. Only use the manifest's `feature_columns` as predictors. The join keys and receipt timestamp are metadata.
+- Blank labels include both unconfirmed and embargoed outcomes. Exclude blanks from supervised evaluation. Preserve them in historical activity. An entire split may have no mature labels.
+- `manifest.json` records source references, schema and feature versions, code and data SHA-256 digests, cutoffs, row counts, duplicate and exclusion counts, receipt ranges, missing devices and per-currency ranges. Only training includes class counts. No rebalancing, imputation or scaling is applied.
+- Verify input rows equal the sum of exported rows, collapsed duplicates and excluded events. Recompute each file digest before reuse. Protect the output as carefully as the input and apply the same retention policy. Avoid opening untrusted CSVs in spreadsheets.
+
 ## CSV contract v1
 
 Supply UTF-8 CSV with a header. All column names below must appear exactly once, in any order. Blank device and label fields are allowed. Other blanks, malformed rows and unknown columns invalidate the batch.
