@@ -1,0 +1,11 @@
+# Research questions and evaluation plan
+
+**Proposed study design.** No datasets, trained models or measurements exist in this phase.
+
+| Question | Comparison | Evidence to retain |
+| --- | --- | --- |
+| Does anomaly detection add useful signal? | Supervised baseline versus combined signals | Precision and recall at a fixed review capacity |
+| Do graph features add information? | Identical temporal split with and without graph features | Alert yield and graph freshness at decision time |
+| Does retrieval support case review? | Structured evidence alone versus structured and textual evidence | Citation correctness, coverage and unsupported claims |
+
+Before an experiment, define the label delay, eligible population, review capacity and cost assumptions. Freeze a chronological holdout, exclude future edges and report uncertainty. Record dataset and feature versions, seeds, code revision and exclusions. Leave the holdout untouched during threshold selection.

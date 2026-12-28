@@ -1,0 +1,52 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python environments, bytecode, packaging and tools
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# JavaScript dependencies and generated output
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local data, trained artifacts and experiment runs
+datasets/
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.safetensors
+/ml_engine/artifacts/
+mlruns/
+mlartifacts/
+/database/volumes/
+
+# Editor, workstation and runtime files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+logs/
