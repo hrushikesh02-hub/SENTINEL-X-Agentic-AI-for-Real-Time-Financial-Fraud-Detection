@@ -2,6 +2,25 @@
 
 **Phase 02.** Use synthetic or authorized pseudonymous data only. Record source permissions and retention limits before acquiring any data. Store local input and generated files under the ignored `datasets/` directory.
 
+## Run a reproducible example
+
+```sh
+python -m data_engineering demo --output datasets/example --seed 42
+python -m unittest discover -s tests
+```
+
+Run from the repository root. Use a new output path for each run. No downloads or credentials are needed. The demo creates `events.csv` and passes it through the same preparation path as external data. Inspect `prepared/manifest.json` and the six exported CSVs.
+
+The generator simulates 30 days of receipts starting 2026-01-01 UTC, two tenants, INR and USD amounts, missing devices, out-of-order events and 90 retries. Each split covers 18, 6 and 6 days respectively. The seed is an unsigned 32-bit integer. Default seed 42 produced the following counts in the local verification run.
+
+| Split | Unique events | Available labels | Unavailable labels |
+| --- | ---: | ---: | ---: |
+| Train | 5,400 | 4,448 | 952 |
+| Validation | 1,800 | 1,199 | 601 |
+| Test | 1,800 | 1,193 | 607 |
+
+Labels are random, with missing outcomes and simulated reporting delays of 1–72 hours. This fixture exercises data handling only. It cannot support claims about fraud patterns, model utility or real-world prevalence. It contains no customer data and can be discarded after testing.
+
 ## Prepare a source snapshot
 
 From the repository root, use Python 3.10+ with the standard library. Review the source, document the label definition and confirm use and deletion requirements before ingesting an external snapshot. Replace the example identifiers with references to those records. The CLI records these identifiers without checking an external permissions registry or enforcing deletion.
