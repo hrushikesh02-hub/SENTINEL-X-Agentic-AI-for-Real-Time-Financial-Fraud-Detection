@@ -1,6 +1,8 @@
 # Development guide
 
-## Phase 02 prerequisites
+## Offline development prerequisites
+
+For Phase 03, use the [ML setup and test commands](ml_engine/README.md) with CPython 3.10 and the Windows x64 dependency lock. Keep this environment separate from the standard-library data tests. Direct dependencies are in `ml_engine/pyproject.toml`. Regenerate the lock from a clean environment after dependency changes and repeat the ML and data tests.
 
 Use Git and Python 3.10+ for the [offline pipeline](data_engineering/README.md). Python's standard library covers the CLI and tests. No external data, credentials, database or container runtime are required for the demo. Mermaid support is useful for the [architecture diagrams](ARCHITECTURE.md).
 
@@ -11,7 +13,7 @@ Observed on Windows on 2026-12-28. The Phase 02 suite passed on both installed P
 | Tool | Observed locally | Compatibility plan |
 | --- | --- | --- |
 | Git | 2.53.0.windows.2 | Use 2.23 or newer for the branch commands below |
-| Python | 3.14.3 default, 3.10.11 also installed | 3.10+ for data preparation. Evaluate 3.12 before locking future packages. |
+| Python | 3.14.3 default, 3.10.11 also installed | 3.10+ for data preparation. ML tested on 3.10.11. |
 | Node.js | 25.9.0 | Target Node.js 24.x for frontend work |
 | npm | 11.12.1 | Target npm 11.x with a committed lockfile |
 | Docker | CLI unavailable | Validate Docker Engine and Compose v2 when containers are introduced |

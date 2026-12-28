@@ -1,5 +1,43 @@
-# Model intelligence
+# Phase 03 · Offline ML intelligence
 
-**Planned for Phases 03–04.** Compare XGBoost and LightGBM against a documented baseline. Evaluate Isolation Forest as a separate anomaly signal. Record feature versions, evaluation windows and model lineage with each experiment.
+The [Sparkov benchmark report](../docs/research/phase-03-results.md) records the comparison. XGBoost was selected using validation average precision. This module runs locally and has no online decision endpoint.
 
-Return distinct supervised, anomaly and explanation outputs. A high anomaly score alone does not establish fraud. Keep trained artifacts outside Git and record their identifiers in experiment metadata.
+## Reproduce the benchmark
+
+Use a Windows x64 checkout with Git and CPython 3.10. The lockfile records the tested environment. From the repository root, create the virtual environment if absent. Use the existing environment if already configured.
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r ml_engine/requirements.lock
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m unittest discover -s ml_engine -t . -v
+```
+
+Prepare [Sparkov 2019 Q1](../data_engineering/README.md) under `datasets/sparkov-2019q1/`. The reader checks the normalized input identity and the six pinned CSV hashes as each split is opened. Use the exact Phase 02 exports. The smaller demo is rejected.
+
+Choose a fresh run name for each reproduction. Model fitting reads only training and validation. Holdout evaluation requires a frozen local bundle. Keep the holdout isolated from any new tuning decisions.
+
+```powershell
+.\.venv\Scripts\python.exe -m ml_engine train --run reproduce-01
+.\.venv\Scripts\python.exe -m ml_engine evaluate --run reproduce-01
+.\.venv\Scripts\python.exe -m ml_engine track --run reproduce-01
+```
+
+Artifacts remain under `ml_engine/artifacts/<run>/`. The training command writes `benchmark.joblib` and `selection.json` with the validation results, model choice, cutoffs, versions and hashes. Evaluation writes `test.json`. Tracking records the completed comparison in the local MLflow file store at `ml_engine/artifacts/mlruns/` and writes `tracking.json`. No tracking server or credentials are needed. The pinned MLflow release can emit Pydantic deprecation warnings during tests.
+
+Each command protects existing outputs. If a run fails partway through, preserve it for diagnosis and use a fresh name. Load only trusted local joblib files. Checksums detect accidental corruption and do not authenticate a bundle.
+
+## Score a compatible feature batch
+
+```powershell
+.\.venv\Scripts\python.exe -m ml_engine score --run reproduce-01 --input datasets/sparkov-2019q1/prepared/validation_features.csv --output ml_engine/artifacts/reproduce-01/scores.csv
+```
+
+Supply the complete Phase 02 Sparkov feature schema, one row per transaction. No labels are required. Output contains tenant and event keys, receipt time, the selected supervised score, the Isolation Forest anomaly score, the exploratory combined ranking and a review flag from the validation cutoff. A flag is a research output only. Keep row-level results out of Git.
+
+## Model and feature conventions
+
+- Use amount, UTC hour and weekday, counts and sums over one and 24 hours, distinct counterparties and prior counterparty presence. Restrict inputs to these nine columns in a fixed order. Exclude IDs, receipt timestamps, currency, missing-device and device-history indicators and receipt delay. The last four are constant on this snapshot.
+- The baseline fits a standard scaler and logistic regression on training rows. Both boosted candidates use 180 trees, learning rate 0.06, maximum depth 5 and two CPU threads. See [model definitions](models.py) for the differing leaf constraints.
+- Isolation Forest fits 150 trees with 512 training observations per tree without using labels. Negate its raw sample scores so larger values represent greater isolation. For the exploratory combination, add half the standardized anomaly score to the selected classifier's log odds. Clip input probabilities to the range from 0.0000001 to 0.9999999 before taking log odds. Fit the anomaly mean and standard deviation on training data.
+- The [evaluation protocol](../docs/research/evaluation-plan.md) defines AP, review capacity, tie handling and uncertainty. Keep anomaly scores separate from supervised scores. Neither proves fraud.

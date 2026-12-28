@@ -4,7 +4,7 @@
 
 SENTINEL-X is a research and engineering project exploring how to score a transaction promptly and give an investigator a reproducible account of why it was flagged.
 
-> **Phase 02 · Data Engineering complete.** The offline Python pipeline validates CSV snapshots, builds historical features and exports chronological splits. A synthetic example runs locally. Detection, investigation, online services and the analyst interface remain planned.
+> **Phase 03 · ML Intelligence complete.** The offline pipeline prepares transactions, trains classifiers and an anomaly detector, and evaluates frozen models on a chronological holdout. [Read the Sparkov results](docs/research/phase-03-results.md) or [reproduce the experiment](ml_engine/README.md). Explainability, online services, investigations and the analyst interface remain planned.
 
 [Architecture](ARCHITECTURE.md) · [Development guide](DEVELOPMENT.md) · [Phase tracker](PROJECT_PROGRESS.md) · [Evaluation plan](docs/research/evaluation-plan.md)
 
@@ -80,7 +80,7 @@ Each phase requires an explicit transition. See the [tracker](PROJECT_PROGRESS.m
 
 ## Getting started
 
-Use Git and Python 3.10 or newer. The offline pipeline has no third-party dependencies. From a parent directory, clone the development branch into a new folder.
+Use Git and Python 3.10 or newer for standard-library data preparation. The ML experiment uses a separate Python 3.10 environment with [pinned dependencies](ml_engine/requirements.lock). From a parent directory, clone the development branch into a new folder.
 
 ```sh
 git clone --branch development https://github.com/hrushikesh02-hub/SENTINEL-X-Agentic-AI-for-Real-Time-Financial-Fraud-Detection.git Sentinel-X

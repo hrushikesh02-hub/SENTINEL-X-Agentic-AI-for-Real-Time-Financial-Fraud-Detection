@@ -8,7 +8,7 @@ Last updated **2026-12-28** · [Latest commit on development](https://github.com
 | --- | --- | --- |
 | 01 | Project Foundation | Completed |
 | 02 | Data Engineering | Completed |
-| 03 | ML Intelligence | In Progress |
+| 03 | ML Intelligence | Completed |
 | 04 | Explainable AI | Pending |
 | 05 | Graph Intelligence | Pending |
 | 06 | GraphRAG | Pending |
@@ -31,20 +31,25 @@ Last updated **2026-12-28** · [Latest commit on development](https://github.com
 - Verified all 20 tests on Python 3.10.11 and 3.14.3. Replayed the seed-42 synthetic run across both versions and checked all 9,000 unique event keys, label cutoffs and output digests.
 - Selected and prepared Sparkov 2019 Q1 as the primary research dataset. Verified 173,330 unique transactions, including 1,517 simulated fraud cases, against the source. The expanded suite passed 22 tests on each Python version.
 
+- Trained logistic regression, XGBoost, LightGBM and Isolation Forest. Selected XGBoost on validation AP, froze thresholds, evaluated the holdout and verified local MLflow artifacts. See the [experiment report](docs/research/phase-03-results.md).
+
 ## Current tasks
 
-Phase 02 is approved. Phase 03 covers offline supervised and anomaly experiments on Sparkov Q1.
+Phase 03 is complete. Work is paused before Phase 04.
 
 ## Pending tasks
 
-Keep the March 14–31 holdout separate from model selection. Phase 04 and later work remain pending.
+Phase 04 requires approval. No explanation or SHAP work has started. Preserve the evaluated holdout and use separate evidence for any future tuning.
 
 ## Known issues and open decisions
 
 - Docker was unavailable during the environment check. The offline pipeline does not require it.
 - No license terms have been selected. The root `LICENSE` is intentionally empty.
 - The pipeline loads and sorts a snapshot in memory. Large-volume processing and real-time serving have not been validated.
+- Sparkov is simulated. The zero reporting delay and 1% review budget are research assumptions. The pinned local MLflow version emits Pydantic deprecation warnings in the test suite.
 
 ## Revision history
 
 Phase 01 ended at `0b4e5f6`. Phase 02 added validation in `b663833`, historical features in `ca2552e`, exports in `097dac5` and the synthetic demo in `7e558bf`. See the development history above for the latest documentation revision.
+
+Phase 02 added Sparkov at `5f81f8a`. Phase 03 defined the protocol in `77e4410`, added models in `5a9b3ae` and ran the experiment at `fcf791b`.
