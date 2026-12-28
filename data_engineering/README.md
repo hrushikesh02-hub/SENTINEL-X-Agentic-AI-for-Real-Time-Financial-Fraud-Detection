@@ -20,3 +20,23 @@ Supply UTF-8 CSV with a header. All column names below must appear exactly once,
 Use `0` for confirmed non-fraud and `1` for confirmed fraud. Unknown outcomes remain unknown. All times require whole seconds with an explicit offset, for example `2026-01-01T05:30:00+05:30`. The reader normalizes timestamps to UTC. IDs are case-sensitive ASCII letters, digits, underscores or hyphens, starting with a letter or digit, up to 64 characters. The format check cannot verify pseudonymization.
 
 The reader collapses identical normalized observations and rejects conflicting copies, including inconsistent labels or receipt times. Supply one snapshot per run. Resolve corrections at the source.
+
+## Feature contract v1
+
+Use the first receipt as the offline decision time. Sort by receipt, tenant and event ID. At receipt `t`, aggregate only receipts in `[t - window, t)` for the same tenant, originating account and currency. Events received together cannot see each other. A late event contributes only after it arrives. No exchange rates or cross-currency totals are inferred.
+
+| Input columns for future analysis | Definition |
+| --- | --- |
+| `amount_minor`, `currency` | Current value and currency code |
+| `event_hour_utc`, `event_weekday_utc` | Occurrence hour 0–23 and weekday 0–6, Monday first |
+| `receipt_delay_seconds` | Elapsed whole seconds from occurrence to receipt |
+| `device_missing` | 1 if device is unknown, otherwise 0 |
+| `count_1h`, `sum_minor_1h`, `count_24h`, `sum_minor_24h` | Prior counts and integer amounts over each window |
+| `distinct_counterparties_24h` | Unique prior destinations in the last day |
+| `counterparty_seen_24h`, `device_seen_24h` | Prior presence indicators. Unknown devices never match. |
+
+## Split and label policy
+
+Choose three increasing UTC instants before inspecting outcomes. Training ends at validation start, validation ends at test start, and test ends at the as-of instant. Each end is exclusive. Receipts at or after as-of are excluded. Earlier activity remains visible across boundaries, even for unlabeled events.
+
+Expose a label only if its availability time is strictly earlier than its split end. Otherwise leave the target blank. This prevents hindsight leakage across splits. It does not correct selection bias from delayed outcomes. Check label coverage and define a maturity horizon before model evaluation. The start of the input has limited history, so allow a warm-up period when interpreting early features.
