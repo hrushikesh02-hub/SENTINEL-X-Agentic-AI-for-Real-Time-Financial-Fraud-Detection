@@ -4,7 +4,7 @@
 
 SENTINEL-X is a research and engineering project exploring how to score a transaction promptly and give an investigator a reproducible account of why it was flagged.
 
-> **Phase 01 · Foundation only.** This repository contains design documents and development conventions. All capabilities below are planned. There is no runnable service, trained model, dataset or performance result.
+> **Phase 02 · Data Engineering complete.** The offline Python pipeline validates CSV snapshots, builds historical features and exports chronological splits. A synthetic example runs locally. Detection, investigation, online services and the analyst interface remain planned.
 
 [Architecture](ARCHITECTURE.md) · [Development guide](DEVELOPMENT.md) · [Phase tracker](PROJECT_PROGRESS.md) · [Evaluation plan](docs/research/evaluation-plan.md)
 
@@ -80,7 +80,7 @@ Each phase requires an explicit transition. See the [tracker](PROJECT_PROGRESS.m
 
 ## Getting started
 
-Git and a Markdown reader with Mermaid support are sufficient to review the foundation. From a parent directory, clone the development branch into a new folder.
+Use Git and Python 3.10 or newer. The offline pipeline has no third-party dependencies. From a parent directory, clone the development branch into a new folder.
 
 ```sh
 git clone --branch development https://github.com/hrushikesh02-hub/SENTINEL-X-Agentic-AI-for-Real-Time-Financial-Fraud-Detection.git Sentinel-X
@@ -88,7 +88,16 @@ cd Sentinel-X
 git status --short --branch
 ```
 
-For an existing checkout, follow the [development guide](DEVELOPMENT.md). No installation, environment file or database is required in Phase 01.
+For an existing checkout, follow the [development guide](DEVELOPMENT.md).
+
+### Run the offline data pipeline
+
+```sh
+python -m data_engineering demo --output datasets/example --seed 42
+python -m unittest discover -s tests
+```
+
+Choose a new directory for each run. Open `datasets/example/prepared/manifest.json` for split sizes, checksums and quality counts. The example uses random labels for verification only. The [data guide](data_engineering/README.md) documents the authorized CSV workflow, feature definitions and label availability rules.
 
 ### Planned execution order
 

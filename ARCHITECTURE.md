@@ -1,6 +1,6 @@
 # SENTINEL-X architecture
 
-> **Planned design · Phase 01.** All diagrams describe intended behavior. No service, schema, model, queue or agent is deployed. Boundaries below describe ownership. Multiple modules can share a process until measurements justify independent deployment.
+> **Planned system · Phase 02 update.** The [offline data pipeline](data_engineering/README.md) implements the CSV input contract, historical features and temporal exports. See the [decision on receipt time](docs/architecture/0001-offline-snapshots.md). All diagrams describe intended online behavior. No service, database, model, queue or agent is deployed.
 
 ## 1. System boundaries
 

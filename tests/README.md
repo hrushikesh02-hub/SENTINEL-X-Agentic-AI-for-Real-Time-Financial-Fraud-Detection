@@ -1,5 +1,12 @@
 # Verification strategy
 
-**Planned across implementation phases.** Keep unit tests close to their owners. Use this directory for shared contract checks, cross-module integration tests and end-to-end scenarios.
+Run `python -m unittest discover -s tests -v` from the repository root. The suite uses only the standard library and temporary synthetic fixtures.
 
-Start with synthetic fixtures for duplicates, out-of-order events and missing fields. Later cover stale graph projections, unauthorized case access, evidence attribution and reconnects. Never use live customer records or provider credentials in fixtures.
+| File | Regression coverage |
+| --- | --- |
+| `test_contract.py` | CSV shape, timestamp normalization, field limits, collisions and safe errors |
+| `test_features.py` | Same-time arrivals, isolated histories, rolling boundaries and label embargoes |
+| `test_pipeline.py` | Split joins, checksums, input order independence, failed exports and CLI validation |
+| `test_demo.py` | Seeded generation, counts, missing targets and accidental overwrite prevention |
+
+Later phases should cover stale graph projections, unauthorized case access, evidence attribution and reconnects. Never use live customer records or provider credentials in fixtures.

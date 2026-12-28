@@ -1,6 +1,6 @@
 # Research questions and evaluation plan
 
-**Proposed study design.** No datasets, trained models or measurements exist in this phase.
+**Proposed study design.** The [Phase 02 synthetic fixture](../../data_engineering/README.md) validates pipeline behavior. Its outcomes are random. No research dataset, trained model or performance measurement has been established.
 
 | Question | Comparison | Evidence to retain |
 | --- | --- | --- |
