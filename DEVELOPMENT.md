@@ -2,7 +2,7 @@
 
 ## Offline development prerequisites
 
-For Phase 03, use the [ML setup and test commands](ml_engine/README.md) with CPython 3.10 and the Windows x64 dependency lock. Keep this environment separate from the standard-library data tests. Direct dependencies are in `ml_engine/pyproject.toml`. Regenerate the lock from a clean environment after dependency changes and repeat the ML and data tests.
+For Phases 03–04, use the [ML setup and test commands](ml_engine/README.md) with CPython 3.10 and the Windows x64 dependency lock. Keep this environment separate from the standard-library data tests. Direct dependencies are in `ml_engine/pyproject.toml`. Regenerate the lock from a clean environment after dependency changes and repeat the ML and data tests.
 
 Use Git and Python 3.10+ for the [offline pipeline](data_engineering/README.md). Python's standard library covers the CLI and tests. No external data, credentials, database or container runtime are required for the demo. Mermaid support is useful for the [architecture diagrams](ARCHITECTURE.md).
 

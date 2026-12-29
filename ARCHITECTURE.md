@@ -1,6 +1,6 @@
 # SENTINEL-X architecture
 
-> **Planned online system · Phase 03 update.** The [data pipeline](data_engineering/README.md) prepares historical features and temporal exports using [receipt time](docs/architecture/0001-offline-snapshots.md). The [offline ML engine](ml_engine/README.md) trains and evaluates classifiers and anomaly signals with local tracking. The diagrams describe intended online behavior. No service, database, model, queue or agent is deployed.
+> **Planned online system · Phase 04 update.** The [data pipeline](data_engineering/README.md) prepares historical features and temporal exports using [receipt time](docs/architecture/0001-offline-snapshots.md). The [offline ML engine](ml_engine/README.md) evaluates classifiers and anomaly signals and produces [TreeSHAP explanations](docs/research/phase-04-results.md) for the frozen XGBoost score. The diagrams describe intended online behavior. No service, database, model, queue or agent is deployed.
 
 ## 1. System boundaries
 

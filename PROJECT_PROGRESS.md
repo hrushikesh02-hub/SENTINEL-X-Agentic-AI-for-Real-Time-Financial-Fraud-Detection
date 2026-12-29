@@ -9,7 +9,7 @@ Last updated **2026-12-29** · [Latest commit on development](https://github.com
 | 01 | Project Foundation | Completed |
 | 02 | Data Engineering | Completed |
 | 03 | ML Intelligence | Completed |
-| 04 | Explainable AI | In Progress |
+| 04 | Explainable AI | Completed |
 | 05 | Graph Intelligence | Pending |
 | 06 | GraphRAG | Pending |
 | 07 | Multi-Agent Intelligence | Pending |
@@ -32,14 +32,15 @@ Last updated **2026-12-29** · [Latest commit on development](https://github.com
 - Selected and prepared Sparkov 2019 Q1 as the primary research dataset. Verified 173,330 unique transactions, including 1,517 simulated fraud cases, against the source. The expanded suite passed 22 tests on each Python version.
 
 - Trained logistic regression, XGBoost, LightGBM and Isolation Forest. Selected XGBoost on validation AP, froze thresholds, evaluated the holdout and verified local MLflow artifacts. See the [experiment report](docs/research/phase-03-results.md).
+- Generated and verified TreeSHAP explanations for 40,697 validation transactions. All scores and 406 review flags matched the Phase 03 output. See the [explanation report](docs/research/phase-04-results.md).
 
 ## Current tasks
 
-Phase 04 covers local and aggregate SHAP explanations for the frozen Phase 03 XGBoost model.
+Phase 04 is complete. Work is paused before Phase 05.
 
 ## Pending tasks
 
-Preserve the evaluated holdout. Phase 05 and later work remain pending.
+Phase 05 requires approval. Preserve the evaluated holdout. No graph implementation has started.
 
 ## Known issues and open decisions
 
@@ -53,3 +54,5 @@ Preserve the evaluated holdout. Phase 05 and later work remain pending.
 Phase 01 ended at `0b4e5f6`. Phase 02 added validation in `b663833`, historical features in `ca2552e`, exports in `097dac5` and the synthetic demo in `7e558bf`. See the development history above for the latest documentation revision.
 
 Phase 02 added Sparkov at `5f81f8a`. Phase 03 defined the protocol in `77e4410`, added models in `5a9b3ae` and ran the experiment at `fcf791b`.
+
+Phase 04 added exact TreeSHAP in `9b0bf78`, explanation exports in `bc1c28d` and offline charts in `d6929ad`.
