@@ -2,7 +2,13 @@
 
 **Phase 03 protocol.** The [Sparkov 2019 Q1 benchmark](../../data_engineering/README.md) uses simulated outcomes with an assumed zero reporting delay. Keep the publisher's test file untouched. The 9,000-event demo uses random outcomes for pipeline checks only.
 
-## Frozen evaluation design
+## Phase 05 graph feature comparison
+
+Use the same January 1–February 23 training rows and February 24–March 13 validation rows as Phase 03. Keep the March holdout sealed. Compare the nine-input XGBoost baseline with the same seed, hyperparameters and rows plus six merchant graph features. These count payments and distinct cards in the prior hour and day, sum prior daily merchant volume in cents and count previous daily payments for the same card and merchant. Exclude the current receipt group and never use labels in the graph.
+
+Report validation AP and precision and recall at 406 reviews. Use 500 paired whole-day resamples to describe uncertainty in the AP difference. This exploratory comparison reuses validation data. Keep the frozen Phase 03 model and cutoff unchanged regardless of the result.
+
+## Frozen Phase 03 evaluation design
 
 1. Include all 173,330 events. Fit only on Jan 1–Feb 23 (91,425). Select on Feb 24–Mar 13 (40,697). Reserve Mar 14–31 (41,208) for one final comparison. Preserve natural prevalence. Immediate labels are a retrospective assumption and could overstate operational readiness.
 2. Use nine varying numerical inputs from feature v1. Exclude identifiers, receipt timestamps, currency, receipt delay and device indicators. Preserve observable account history from Phase 02. Fit transformations on training data only. Use seed 42.
