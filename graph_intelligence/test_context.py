@@ -1,14 +1,32 @@
 import os
+import tempfile
 import unittest
 from collections import defaultdict
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from graph_intelligence.context import context, iso
 from graph_intelligence.payments import SOURCE, TOTAL, snapshot
+from graph_intelligence.report import render
 from graph_intelligence.store import connect, ready
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_empty_report_and_no_overwrite(self):
+        row = dict(merchant_history=dict(payments=0, cards=0, prior_payments_by_card=0),
+                   other_cards=[], amount_minor=430, merchant="merchant-a", start_inclusive="t1",
+                   receipt_exclusive="t2", event_id="<bad>", interpretation="test",
+                   snapshot_through="t3", source_sha256="source")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "report.html"
+            render(path, row)
+            html = path.read_text(encoding="utf-8")
+            self.assertIn("No shared merchants", html)
+            self.assertIn("$4.30", html)
+            self.assertIn("&lt;bad&gt;", html)
+            with self.assertRaises(FileExistsError):
+                render(path, row)
+
     def test_bounds_before_query(self):
         session = MagicMock()
         for event, hours, limit in (("event", 0, 1), ("event", 169, 10), ("event", 1, 51),

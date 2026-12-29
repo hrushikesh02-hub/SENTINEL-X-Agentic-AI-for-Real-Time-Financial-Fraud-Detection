@@ -2,10 +2,12 @@
 
 import argparse
 import json
+from pathlib import Path
 
 from neo4j.exceptions import DriverError, Neo4jError
 
 from .context import context
+from .report import render
 from .store import connect, project, ready
 
 
@@ -19,6 +21,7 @@ def main() -> None:
     inspect.add_argument("--event-id", required=True)
     inspect.add_argument("--hours", type=int, default=24)
     inspect.add_argument("--limit", type=int, default=10)
+    inspect.add_argument("--report", type=Path, help="new local HTML report path")
     args = parser.parse_args()
     try:
         with connect() as session:
@@ -26,6 +29,8 @@ def main() -> None:
                 result = project(session, args.batch_size)
             elif args.action == "context":
                 result = context(session, args.event_id, args.hours, args.limit)
+                if args.report:
+                    render(args.report, result)
             else:
                 result = ready(session)
         print(json.dumps(result, indent=2))
