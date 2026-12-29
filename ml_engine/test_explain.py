@@ -43,6 +43,10 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(self.verified_csv.call_args.args[1], "validation_features.csv")
         self.assertEqual(summary["review_candidates"], 1)
         self.assertEqual(summary["rows"], 2)
+        html = (self.output / "report.html").read_text(encoding="utf-8")
+        self.assertIn("First flagged event · b", html)
+        self.assertIn("Mean absolute contribution", html)
+        self.assertIn("Flagged for review", html)
         path = self.output / "transactions.jsonl"
         self.assertEqual(summary["transactions_sha256"], digest(path))
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
@@ -83,3 +87,14 @@ class ExplanationTests(unittest.TestCase):
                 explain(self.folder, self.output)
         self.assertFalse(self.output.exists())
         self.assertFalse(list(self.folder.glob(".explaining-*")))
+
+    def test_escapes_displayed_identifiers_and_handles_no_alerts(self):
+        self.frame.loc[0, "event_id"] = "<script>"
+        self.bundle.cutoffs["xgboost"] = 1.0
+        summary = explain(self.folder, self.output, event_id="<script>")
+        self.assertFalse(summary["flagged"])
+        html = (self.output / "report.html").read_text(encoding="utf-8")
+        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn("<script>", html)
+        self.assertIn("Below review cutoff", html)
+        self.assertNotIn("Mean absolute contribution", html)

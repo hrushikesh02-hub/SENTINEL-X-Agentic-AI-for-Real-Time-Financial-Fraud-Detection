@@ -12,6 +12,7 @@ from .attribution import (MARGIN_TOLERANCE, SCORE_TOLERANCE, Attributions, attri
                           importance, reasons)
 from .data import DATA, INPUTS, KEYS, WINDOWS, check_manifest, matrix, verified_csv
 from .experiment import read, restore, save
+from .report import render
 
 
 def explain(folder: Path, output: Path, split: str = "validation",
@@ -62,10 +63,13 @@ def explain(folder: Path, output: Path, split: str = "validation",
         stage = Path(tmp) / "result"
         stage.mkdir()
         path = stage / "transactions.jsonl"
+        example = int(np.argmax(flagged))  # First flagged row, or the first row if none qualify.
         identities = frame[KEYS + ["received_at"]].itertuples(index=False, name=None)
         with path.open("x", encoding="utf-8", newline="\n") as stream:
             for i, (key, values) in enumerate(zip(identities, x.to_numpy(), strict=True)):
                 row = record(key, values, result, i, summary)
+                if i == example:
+                    render(stage / "report.html", summary, row)
                 stream.write(json.dumps(row, allow_nan=False, ensure_ascii=False) + "\n")
         summary["transactions_sha256"] = digest(path)
         save(stage / "summary.json", summary)
