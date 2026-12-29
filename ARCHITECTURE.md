@@ -1,6 +1,6 @@
 # SENTINEL-X architecture
 
-> **Planned online system · Phase 04 update.** The [data pipeline](data_engineering/README.md) prepares historical features and temporal exports using [receipt time](docs/architecture/0001-offline-snapshots.md). The [offline ML engine](ml_engine/README.md) evaluates classifiers and anomaly signals and produces [TreeSHAP explanations](docs/research/phase-04-results.md) for the frozen XGBoost score. The diagrams describe intended online behavior. No service, database, model, queue or agent is deployed.
+> **Planned online system · Phase 05 update.** The [data pipeline](data_engineering/README.md) prepares historical features using [receipt time](docs/architecture/0001-offline-snapshots.md). The [offline ML engine](ml_engine/README.md) evaluates classifiers and produces [TreeSHAP explanations](docs/research/phase-04-results.md). A [local Neo4j projection](graph_intelligence/README.md) supports historical card and merchant lookups. The diagrams describe future online behavior. There is no deployed production system.
 
 ## 1. System boundaries
 
@@ -81,6 +81,8 @@ Version the policy independently of model artifacts. Record each signal, availab
 A caller times out after the database commits a decision. Its retry carries the same event ID and payload. The API reads the stored outcome and returns its decision ID. The graph projector also recognizes the original event ID, so replay creates no second transfer. A changed amount under the same ID produces a conflict.
 
 ## 3. Persistence and graph intelligence
+
+Phase 05 reads an immutable Sparkov CSV, verifies its digest, and writes card-to-merchant payments in checkpointed transactions. The projection holds an entire historical quarter. Time-bounded queries filter both edges of each shared-merchant path by receipt. An offline comparison reconstructs the same history incrementally for each decision. Neither projectors nor queries infer device links or account transfers from merchant payments. PostgreSQL ingestion and outbox delivery remain future work.
 
 | Owner | Planned records | Consistency and recovery |
 | --- | --- | --- |

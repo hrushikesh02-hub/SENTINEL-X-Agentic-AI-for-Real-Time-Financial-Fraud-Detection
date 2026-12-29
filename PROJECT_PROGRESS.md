@@ -10,7 +10,7 @@ Last updated **2026-12-29** · [Latest commit on development](https://github.com
 | 02 | Data Engineering | Completed |
 | 03 | ML Intelligence | Completed |
 | 04 | Explainable AI | Completed |
-| 05 | Graph Intelligence | In Progress |
+| 05 | Graph Intelligence | Completed |
 | 06 | GraphRAG | Pending |
 | 07 | Multi-Agent Intelligence | Pending |
 | 08 | Backend Integration | Pending |
@@ -33,14 +33,15 @@ Last updated **2026-12-29** · [Latest commit on development](https://github.com
 
 - Trained logistic regression, XGBoost, LightGBM and Isolation Forest. Selected XGBoost on validation AP, froze thresholds, evaluated the holdout and verified local MLflow artifacts. See the [experiment report](docs/research/phase-03-results.md).
 - Generated and verified TreeSHAP explanations for 40,697 validation transactions. All scores and 406 review flags matched the Phase 03 output. See the [explanation report](docs/research/phase-04-results.md).
+- Verified a local Neo4j projection with 930 cards, 693 merchants and 173,330 payments. Added bounded historical queries and [compared six graph features](docs/research/phase-05-results.md) at a fixed review budget.
 
 ## Current tasks
 
-Phase 04 is approved. Phase 05 covers the Sparkov payment graph, historical context and graph feature validation.
+Phase 05 is complete. The verified local database is stopped. Work is paused before Phase 06.
 
 ## Pending tasks
 
-Preserve the evaluated holdout. Phase 06 and later work remain pending.
+Phase 06 requires approval. GraphRAG has not started. Preserve the evaluated holdout.
 
 ## Known issues and open decisions
 
@@ -48,6 +49,7 @@ Preserve the evaluated holdout. Phase 06 and later work remain pending.
 - No license terms have been selected. The root `LICENSE` is intentionally empty.
 - The pipeline loads and sorts a snapshot in memory. Large-volume processing and real-time serving have not been validated.
 - Sparkov is simulated. The zero reporting delay and 1% review budget are research assumptions. The pinned local MLflow version emits Pydantic deprecation warnings in the test suite.
+- Shared merchants can connect unrelated cards. Device and direct transfer data are unavailable. The validation AP difference is uncertain, so the frozen model remains unchanged.
 
 ## Revision history
 
@@ -56,3 +58,5 @@ Phase 01 ended at `0b4e5f6`. Phase 02 added validation in `b663833`, historical 
 Phase 02 added Sparkov at `5f81f8a`. Phase 03 defined the protocol in `77e4410`, added models in `5a9b3ae` and ran the experiment at `fcf791b`.
 
 Phase 04 added exact TreeSHAP in `9b0bf78`, explanation exports in `bc1c28d` and offline charts in `d6929ad`.
+
+Phase 05 added graph features in `8aa8a06`, the Neo4j projection in `3692895`, historical queries in `e127239`, the comparison in `3900890` and the report in `f7725db`.
