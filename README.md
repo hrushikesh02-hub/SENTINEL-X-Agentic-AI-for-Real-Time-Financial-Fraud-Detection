@@ -4,7 +4,7 @@
 
 SENTINEL-X is a research and engineering project exploring how to score a transaction promptly and give an investigator a reproducible account of why it was flagged.
 
-> **Phase 05 · Graph Intelligence complete.** The offline pipeline prepares Sparkov payments, trains classifiers, explains XGBoost scores and projects card-to-merchant relationships into Neo4j. [Inspect a historical graph](graph_intelligence/README.md) or review the [model](docs/research/phase-03-results.md), [explanation](docs/research/phase-04-results.md) and [graph results](docs/research/phase-05-results.md). GraphRAG, online services, agent investigations and the analyst interface remain planned.
+> **Phase 06 · GraphRAG complete.** The offline pipeline prepares Sparkov payments, trains classifiers, explains XGBoost scores and queries Neo4j. [Review one payment](graphrag/README.md) with cited graph paths and local guidance. Explore the [model](docs/research/phase-03-results.md), [explanation](docs/research/phase-04-results.md), [graph](docs/research/phase-05-results.md) and [retrieval](docs/research/phase-06-results.md) results. Agent investigations, online services and the analyst interface remain planned.
 
 [Architecture](ARCHITECTURE.md) · [Development guide](DEVELOPMENT.md) · [Phase tracker](PROJECT_PROGRESS.md) · [Evaluation plan](docs/research/evaluation-plan.md)
 

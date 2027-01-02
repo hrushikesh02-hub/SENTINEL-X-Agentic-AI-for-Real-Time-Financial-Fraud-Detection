@@ -1,6 +1,6 @@
 # SENTINEL-X architecture
 
-> **Planned online system · Phase 05 update.** The [data pipeline](data_engineering/README.md) prepares historical features using [receipt time](docs/architecture/0001-offline-snapshots.md). The [offline ML engine](ml_engine/README.md) evaluates classifiers and produces [TreeSHAP explanations](docs/research/phase-04-results.md). A [local Neo4j projection](graph_intelligence/README.md) supports historical card and merchant lookups. The diagrams describe future online behavior. There is no deployed production system.
+> **Planned online system · Phase 06 update.** The [data pipeline](data_engineering/README.md) prepares historical features using [receipt time](docs/architecture/0001-offline-snapshots.md). The [offline ML engine](ml_engine/README.md) evaluates classifiers and produces [TreeSHAP explanations](docs/research/phase-04-results.md). A [local Neo4j projection](graph_intelligence/README.md) supports historical card and merchant lookups. [Offline GraphRAG](graphrag/README.md) combines these lookups with attributed guidance. The diagrams describe future online behavior. There is no deployed production system.
 
 ## 1. System boundaries
 
@@ -97,7 +97,9 @@ Track the last fully applied projection position. If the graph lags, display its
 
 ## 4. Evidence retrieval and multi-agent investigation
 
-GraphRAG will start from authorized case entities, select bounded paths and retrieve relevant passages from approved sources. Apply access filters before ranking and check permissions again when displaying evidence. Deduplicate by source revision and return the passage or path, source ID, observed time, retrieval time and limitations. Label subsequent observations separately from decision-time facts.
+Phase 06 accepts one Sparkov payment and a question from a trusted local operator. A scoped read retrieves historical paths and merchant totals. The retriever filters allowed review notes, deduplicates by section and document revision, then combines local MiniLM similarity, term overlap and the graph context. A template cites one relevant graph observation and quotes the leading passage when available. The bundle records the source digest, observation window, retrieval time, publication date, limitations and watermark. Access is checked again at export.
+
+The eight project notes are retrospective guidance. Their contents never enter the decision-time feature pipeline. Small-corpus search runs in memory. Multi-user identity, case authorization and persistent indexing remain future work. The following investigation workflow is planned.
 
 ```mermaid
 flowchart TD

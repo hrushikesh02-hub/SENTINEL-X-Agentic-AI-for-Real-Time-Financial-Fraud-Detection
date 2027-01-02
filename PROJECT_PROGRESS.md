@@ -1,8 +1,8 @@
 # Project progress
 
-**PROJECT STATUS: PHASE 05**
+**PROJECT STATUS: PHASE 06**
 
-Last updated **2026-12-29** · [Latest commit on development](https://github.com/hrushikesh02-hub/SENTINEL-X-Agentic-AI-for-Real-Time-Financial-Fraud-Detection/commits/development/) · Local check `git log -1 --oneline`
+Last updated **2027-01-02** · [Latest commit on development](https://github.com/hrushikesh02-hub/SENTINEL-X-Agentic-AI-for-Real-Time-Financial-Fraud-Detection/commits/development/) · Local check `git log -1 --oneline`
 
 | Phase | Description | Status |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Last updated **2026-12-29** · [Latest commit on development](https://github.com
 | 03 | ML Intelligence | Completed |
 | 04 | Explainable AI | Completed |
 | 05 | Graph Intelligence | Completed |
-| 06 | GraphRAG | Pending |
+| 06 | GraphRAG | Completed |
 | 07 | Multi-Agent Intelligence | Pending |
 | 08 | Backend Integration | Pending |
 | 09 | Real-Time Engine | Pending |
@@ -34,14 +34,15 @@ Last updated **2026-12-29** · [Latest commit on development](https://github.com
 - Trained logistic regression, XGBoost, LightGBM and Isolation Forest. Selected XGBoost on validation AP, froze thresholds, evaluated the holdout and verified local MLflow artifacts. See the [experiment report](docs/research/phase-03-results.md).
 - Generated and verified TreeSHAP explanations for 40,697 validation transactions. All scores and 406 review flags matched the Phase 03 output. See the [explanation report](docs/research/phase-04-results.md).
 - Verified a local Neo4j projection with 930 cards, 693 merchants and 173,330 payments. Added bounded historical queries and [compared six graph features](docs/research/phase-05-results.md) at a fixed review budget.
+- Combined read-only graph queries with eight scoped review notes, verified cited answers against Sparkov and recorded the [retrieval checks](docs/research/phase-06-results.md). All 78 tests passed.
 
 ## Current tasks
 
-Phase 05 is complete. The verified local database is stopped. Work is paused before Phase 06.
+Phase 06 is complete. The local database is stopped. Work is paused before Phase 07.
 
 ## Pending tasks
 
-Phase 06 requires approval. GraphRAG has not started. Preserve the evaluated holdout.
+Phase 07 requires approval. Multi-agent investigation has not started. Preserve the evaluated holdout.
 
 ## Known issues and open decisions
 
@@ -50,6 +51,7 @@ Phase 06 requires approval. GraphRAG has not started. Preserve the evaluated hol
 - The pipeline loads and sorts a snapshot in memory. Large-volume processing and real-time serving have not been validated.
 - Sparkov is simulated. The zero reporting delay and 1% review budget are research assumptions. The pinned local MLflow version emits Pydantic deprecation warnings in the test suite.
 - Shared merchants can connect unrelated cards. Device and direct transfer data are unavailable. The validation AP difference is uncertain, so the frozen model remains unchanged.
+- GraphRAG is limited to trusted local research, one dataset and a small guidance collection. The benchmark does not establish real-world answer quality.
 
 ## Revision history
 
@@ -60,3 +62,5 @@ Phase 02 added Sparkov at `5f81f8a`. Phase 03 defined the protocol in `77e4410`,
 Phase 04 added exact TreeSHAP in `9b0bf78`, explanation exports in `bc1c28d` and offline charts in `d6929ad`.
 
 Phase 05 added graph features in `8aa8a06`, the Neo4j projection in `3692895`, historical queries in `e127239`, the comparison in `3900890` and the report in `f7725db`.
+
+Phase 06 added local retrieval in `b774b6e`, scoped evidence in `1f5d9c7` and the CLI and HTML report in `fd317a6`.

@@ -2,6 +2,8 @@
 
 ## Offline development prerequisites
 
+For Phase 06, use the [local GraphRAG guide](graphrag/README.md) to install the pinned CPU encoder and run the offline benchmark. The live evidence tests use the Phase 05 projection and the source CSV. Keep model files and case reports under the ignored `datasets/` directory.
+
 For Phase 05, follow the [Neo4j setup and integration test guide](graph_intelligence/README.md). The graph driver is pinned separately. Rebuilding the historical graph requires the Phase 02 Sparkov CSV. The graph feature experiment uses the Phase 03 environment and validation split.
 
 For Phases 03–04, use the [ML setup and test commands](ml_engine/README.md) with CPython 3.10 and the Windows x64 dependency lock. Keep this environment separate from the standard-library data tests. Direct dependencies are in `ml_engine/pyproject.toml`. Regenerate the lock from a clean environment after dependency changes and repeat the ML and data tests.
