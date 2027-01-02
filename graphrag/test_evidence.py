@@ -12,6 +12,7 @@ from .search import MiniLM, corpus, TOPICS
 def fixture():
     return {
         "tenant": TENANT, "event_id": "anchor", "source_sha256": SOURCE,
+        "amount_minor": 1250, "merchant": "shop",
         "start_inclusive": "2019-01-01T00:00:00Z", "receipt_exclusive": "2019-01-02T00:00:00Z",
         "snapshot_through": "2019-03-31T23:59:48Z", "currency": "USD", "card": "primary",
         "recent_card_payments": [], "other_cards": [],
